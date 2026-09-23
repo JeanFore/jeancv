@@ -3,6 +3,8 @@ import { motion, useMotionValue, useTransform, useScroll, useAnimationFrame } fr
 import { useLanguage } from './LanguageContext';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+const MARQUEE_SPEED_FACTOR = 0.85;
+
 const InfiniteMarquee: React.FC<{
   items: string[];
   baseSpeed: number;
@@ -34,7 +36,7 @@ const InfiniteMarquee: React.FC<{
     if (contentWidth === 0) return "0px";
     
     // Combine manual hover panning with native scroll parallax
-    const absoluteDisplacement = hoverOffset.get() + scrollOffset.get();
+    const absoluteDisplacement = (hoverOffset.get() + scrollOffset.get()) * MARQUEE_SPEED_FACTOR;
     
     // Math logic to perfectly wrap the displacement.
     // It yields a continuous value from 0 to contentWidth, seamlessly snapping back.

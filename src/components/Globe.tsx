@@ -33,10 +33,10 @@ type GlobePoint = {
 
 const GLOBE_POINTS: GlobePoint[] = [
   {
-    id: "cdmx",
-    location: [19.4326, -99.1332],
-    label: { es: "CDMX", en: "CDMX" },
-    title: { es: "Ciudad de Mexico", en: "Mexico City" },
+    id: "mos",
+    location: [4.7093, -74.2414],
+    label: { es: "Mosquera", en: "Mosquera" },
+    title: { es: "Mosquera", en: "Mosquera" },
     description: {
       es: "Esta es mi ubicacion actual.",
       en: "This is my current location.",
@@ -49,8 +49,8 @@ const GLOBE_POINTS: GlobePoint[] = [
     label: { es: "Bogota", en: "Bogota" },
     title: { es: "Cerca de Bogota", en: "Near Bogota" },
     description: {
-      es: "Trabajo para Credibanco desarrollando soluciones bancarias en diferentes tecnologias.",
-      en: "I work for Credibanco building banking solutions across different technologies.",
+      es: "Desde Aspis Consulting trabajo con Credibanco desarrollando aplicaciones y servicios, principalmente para colocación de créditos y autorizaciones.",
+      en: "Through Aspis Consulting, I work with Credibanco developing applications and services, primarily for loan origination and authorization processes.",
     },
     color: "#22c55e",
   },
@@ -204,7 +204,9 @@ export function Globe({ scale = 0.84 }: GlobeProps) {
       const isHovered = hoveredPointRef.current === point.id;
       const markerScale = visible ? (isActive ? 1.2 : isHovered ? 1.08 : 1) : 0.72;
 
-      marker.style.left = `${markerX * 100}%`;
+      // Nearby cities share almost the same projected pixel at this scale.
+      // Offset Bogotá's button, keeping a leader back to its actual location.
+      marker.style.left = `calc(${markerX * 100}% + ${point.id === "bogota" ? 32 : 0}px)`;
       marker.style.top = `${markerY * 100}%`;
       marker.style.opacity = visible ? "1" : "0";
       marker.style.pointerEvents = visible ? "auto" : "none";
@@ -243,7 +245,7 @@ export function Globe({ scale = 0.84 }: GlobeProps) {
       const animate = () => {
         if (!globe) return;
 
-        if (pointerInteracting.current === null) {
+        if (pointerInteracting.current === null && !hoveredPointRef.current && !activePointRef.current) {
           phiRef.current += AUTO_ROTATION_SPEED;
         }
 
@@ -488,6 +490,20 @@ export function Globe({ scale = 0.84 }: GlobeProps) {
                   transition: "transform 0.2s ease, opacity 0.2s ease",
                 }}
               >
+                {point.id === "bogota" && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      right: "100%",
+                      top: "50%",
+                      width: `${32 - markerUiSize / 2}px`,
+                      height: "1px",
+                      background: point.color,
+                      pointerEvents: "none",
+                    }}
+                  />
+                )}
                 <span
                   style={{
                     position: "absolute",
@@ -511,7 +527,7 @@ export function Globe({ scale = 0.84 }: GlobeProps) {
                     fontWeight: 700,
                     letterSpacing: "0.03em",
                     whiteSpace: "nowrap",
-                    opacity: isHovered ? 1 : 0,
+                    opacity: isHovered || point.id === "mos" ? 1 : 0,
                     pointerEvents: "none",
                     transition: "opacity 0.18s ease",
                   }}

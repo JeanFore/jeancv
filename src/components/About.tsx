@@ -5,6 +5,8 @@ import { A11y, Pagination } from 'swiper/modules';
 import { useLanguage } from './LanguageContext';
 import { Code2, Briefcase, MapPin, Target } from 'lucide-react';
 
+import { nubankPresentation } from '../data/nubank-presentation';
+
 const About: React.FC = () => {
   const { data, t, language } = useLanguage();
 
@@ -28,7 +30,7 @@ const About: React.FC = () => {
   };
 
   const normalizeMobileText = (text: string) =>
-    text.replace(/\[SIGMA_LOGO\]/g, 'Sigma Trade').replace(/\s+/g, ' ').trim();
+    text.replace(/\s+/g, ' ').trim();
 
   const splitBalancedMobileNarrative = (text: string, maxParts: number, minCharsToSplit = 240) => {
     const normalized = normalizeMobileText(text);
@@ -159,31 +161,6 @@ const About: React.FC = () => {
     return chunks.filter((chunk) => chunk.length > 0);
   };
 
-  const renderNarrativeWithLogo = (text: string | undefined) => {
-    if (!text) return null;
-    if (!text.includes('[SIGMA_LOGO]')) return text;
-
-    const parts = text.split('[SIGMA_LOGO]');
-    return parts.map((part, index) => (
-      <React.Fragment key={index}>
-        {part}
-        {index < parts.length - 1 && (
-          <img
-            src="/sigma trade.svg"
-            alt="Sigma Trade"
-            style={{
-              height: '1.2em',
-              verticalAlign: 'middle',
-              display: 'inline-block',
-              margin: '0 4px',
-              transform: 'translateY(-2px)',
-            }}
-          />
-        )}
-      </React.Fragment>
-    ));
-  };
-
   const developerText = normalizeMobileText(t('devDescription'));
   const administratorText = normalizeMobileText(t('adminDescription'));
   const quoteChunks = splitBalancedMobileNarrative(data.personal.about, 2, language === 'en' ? 230 : 210);
@@ -256,35 +233,16 @@ const About: React.FC = () => {
               className="bento-span-full about-focus-card"
               style={{
                 padding: '3rem',
-                borderLeft: '4px solid var(--accent-dev)',
+                borderLeft: '4px solid #a855f7',
               }}
             >
-              <h3
-                style={{
-                  fontSize: '1.5rem',
-                  color: 'var(--accent-dev)',
-                  marginBottom: '1.5rem',
-                  fontWeight: 800,
-                  letterSpacing: '0.02em',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.8rem',
-                }}
-              >
-                <Target size={28} />
-                {language === 'en' ? 'Why hire me, ' : 'El porque contratarme '}
-                <img
-                  src="/sigma trade.svg"
-                  alt="Sigma Trade"
-                  style={{
-                    height: '1.2em',
-                    verticalAlign: 'middle',
-                    marginLeft: '0.2rem',
-                    transform: 'translateY(-2px)',
-                  }}
-                />
-                {language === 'en' ? '?' : ''}
-              </h3>
+              <div className="nubank-presentation-header">
+                <img className="nubank-presentation-logo" src={nubankPresentation.logo} alt="Nubank" />
+                <div>
+                  <span className="nubank-presentation-role">{nubankPresentation.role} · Bogotá</span>
+                  <h3>{nubankPresentation[language].heading}</h3>
+                </div>
+              </div>
               <p
                 style={{
                   fontSize: '1.15rem',
@@ -294,7 +252,7 @@ const About: React.FC = () => {
                   maxWidth: '1200px',
                 }}
               >
-                {renderNarrativeWithLogo(data.personal.extraNarrative)}
+                {data.personal.extraNarrative}
               </p>
             </motion.div>
           )}
@@ -391,16 +349,16 @@ const About: React.FC = () => {
           {extraNarrativeChunks.map((chunk, index) => (
             <SwiperSlide key={`extra-${index}`} className="about-mobile-slide">
               <article className="glass about-mobile-card about-mobile-card--extra">
-                <div className="about-mobile-watermark about-mobile-watermark--sigma">
-                  <img src="/sigma trade.svg" alt="" aria-hidden="true" />
+                <div className="about-mobile-watermark about-mobile-watermark--company">
+                  <img src={nubankPresentation.logo} alt="" aria-hidden="true" />
                 </div>
                 <span className="about-mobile-chip about-mobile-chip--extra">
-                  {language === 'en' ? 'Why Hire Me' : 'Por Que Contratarme'}
+                  {nubankPresentation.role}
                   {extraNarrativeChunks.length > 1 ? ` ${index + 1}/${extraNarrativeChunks.length}` : ''}
                 </span>
                 <h3 className="about-mobile-title about-mobile-title--accent">
-                  {language === 'en' ? 'Why hire me' : 'El porque contratarme'}
-                  <img className="about-mobile-sigma-logo" src="/sigma trade.svg" alt="Sigma Trade" />
+                  {nubankPresentation[language].heading}
+                  <img className="about-mobile-company-logo" src={nubankPresentation.logo} alt="Nubank" />
                 </h3>
                 <p className="about-mobile-copy about-mobile-copy--prewrap">{chunk}</p>
               </article>

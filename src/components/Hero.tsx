@@ -4,6 +4,7 @@ import { useLanguage } from './LanguageContext';
 
 const Hero: React.FC = () => {
   const { data, t } = useLanguage();
+  const fallbackImage = `${import.meta.env.BASE_URL}JeanDev.png`;
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
   const yOffset = useTransform(scrollY, [0, 300], [0, 100]);
@@ -48,6 +49,12 @@ const Hero: React.FC = () => {
               <img 
                 src={data.personal.image} 
                 alt={data.personal.name}
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  if (event.currentTarget.getAttribute('src') !== fallbackImage) {
+                    event.currentTarget.src = fallbackImage;
+                  }
+                }}
                 style={{
                   position: 'absolute',
                   top: 0,
@@ -63,7 +70,7 @@ const Hero: React.FC = () => {
               />
               {/* New Photo Crossfade */}
               <motion.img 
-                src="/JeanDev.png" 
+                src={fallbackImage} 
                 alt={`${data.personal.name} Alternative`}
                 animate={{ opacity: [0, 0, 1, 1, 0, 0] }}
                 transition={{ 

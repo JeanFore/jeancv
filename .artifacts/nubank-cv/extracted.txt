@@ -1,0 +1,67 @@
+Jean Breiner Forero
+Software Technical Lead
+Application for Senior Software Engineer at Nubank
+Mosquera, Cundinamarca, Colombia | Bogotá metropolitan area
+jebrfoal@gmail.com | +57 313 255 6327 | +57 310 300 3481
+linkedin.com/in/jeanforero | github.com/JeanFore
+Professional summary
+Technical Lead at Aspis Consulting, working with Credibanco on applications and services for loan origination and authorization processes. Hands-on experience with Java, APIs, database design, query optimization and AWS delivery pipelines. I combine software development with project coordination and financial management, connecting implementation decisions with business requirements. I am interested in contributing this experience to Nubank’s backend engineering team and learning Clojure.
+Technical skills
+Backend and data: Java, NestJS, Node.js, .NET, Python, C++, SQL, MySQL, API development
+Frontend and mobile: React, Angular, Next.js, TypeScript, Flutter, HTML, CSS
+Cloud and delivery: AWS, Red Hat OpenShift, GitHub, GitHub Actions, CI/CD
+Business domains: Loan origination, authorization processes, budgeting, cost control, project coordination
+Software and technical experience
+Technical Lead
+Aspis Consulting SAS | Aug 2021 - Present
+Client work with Credibanco on applications and services, primarily supporting loan origination and authorization processes.
+Implement APIs in collaboration with internal teams to address client requirements.
+Design database schemas and optimize retrieval queries.
+Work with AWS delivery pipelines and CI/CD pull requests.
+Optimize code and maintain Java repositories. Stack includes Java, NestJS, React, AWS and MySQL.
+Construction Project Coordinator
+Construcorp Constructores Asociados | Jul 2013 - Oct 2018
+Implemented ERP functionality and diagnostic tests using SQL routines and XML validation.
+Used C++ and VBA for platform configuration and macros while coordinating projects, technical teams and budgets.
+Web Designer
+PSAH SAS | Apr 2016 - Aug 2016
+Adapted HTML and CSS templates and published the website using the company’s registered domain.
+
+Additional professional experience
+Options Trader
+Independent Professional | Oct 2022 - Present
+Manage a personal stock and ETF options portfolio through Interactive Brokers, using income and risk-hedging strategies.
+Budget Coordinator
+Nodos Gerencia y Construcción | Jan 2022 - Aug 2022
+Coordinated construction budgets, financial viability reviews and budget tracking.
+Budgeting Planning and Control Engineer
+La Mansión Inversiones y Construcciones | Jun 2019 - Jan 2022
+Led budgeting, critical path planning, cost control and resource allocation analysis.
+Project Coordinator
+SOMAPCO SAS | Nov 2012 - Jan 2022
+Managed administrative processes, accounting coordination, budgets, reports, taxes and supplier negotiations.
+Administrative Resident
+genmco ltda | Aug 2012 - Jul 2013
+Supported procurement, contracts, logistics and S-curve progress tracking for a sulfonation plant construction project.
+Budget Coordinator
+grupo 7 | Jan 2011 - Jul 2012
+Prepared budgets and cost controls and verified project purchases and progress valuations.
+Project Coordinator
+Ingepreco ltda | Oct 2008 - Jan 2011
+Prepared budgets, coordinated purchasing and site controls, and supported project closeout.
+Editor
+LEGIS | Jan 2008 - Jul 2008
+Edited Construdata magazine cost tables and coordinated advertising production.
+Education
+Master Software Development Methodologies
+Universidad Industrial de Santander | Feb 2022 - Dec 2022
+Master in Finance specializing in Corporate Finance
+EUDE Business School | 2018 - 2019
+Master of Business Administration MBA
+EUDE Business School | 2015 - 2016
+Administrator and Architectural Constructor
+Universidad Colegio Mayor de Cundinamarca | 2004 - 2008
+Continuing development
+Independent study in Terraform, clean architecture, unit testing and TDD, and cloud deployments.
+Explore my professional portfolio
+My bilingual website presents my software and financial background, technical skills, career history and education, with a presentation tailored to Nubank. It provides additional context on my work with Credibanco and my interest in building financial services.

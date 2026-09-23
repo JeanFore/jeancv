@@ -174,18 +174,29 @@ const Navbar: React.FC = () => {
         <div className="navbar-controls">
           <div className="navbar-divider" />
 
-          <button
-            type="button"
-            onClick={() => setLanguage(language === 'en' ? 'es' : 'en')}
-            className="navbar-lang-btn"
-            style={{
-              background: hexToRgba(activeColor, 0.12),
-              border: `1px solid ${hexToRgba(activeColor, 0.36)}`,
-              color: activeColor,
-            }}
+          <div
+            role="group"
+            aria-label={language === 'es' ? 'Idioma' : 'Language'}
+            className="navbar-language-selector"
+            style={{ borderColor: hexToRgba(activeColor, 0.36) }}
           >
-            {language === 'en' ? 'ES' : 'EN'}
-          </button>
+            {(['es', 'en'] as const).map((option) => (
+              <button
+                key={option}
+                type="button"
+                lang={option}
+                onClick={() => setLanguage(option)}
+                className="navbar-lang-btn"
+                aria-pressed={language === option}
+                style={{
+                  background: language === option ? activeColor : 'transparent',
+                  color: language === option ? '#020617' : '#cbd5e1',
+                }}
+              >
+                {option === 'es' ? 'Español' : 'English'}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

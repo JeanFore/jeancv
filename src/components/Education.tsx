@@ -101,7 +101,7 @@ const FloatingCard = ({
 
 
 const Education: React.FC = () => {
-  const { data, t } = useLanguage();
+  const { data, t, language } = useLanguage();
   const [isMobile, setIsMobile] = useState(false);
   const [mobileStep, setMobileStep] = useState(0);
   const [desktopStep, setDesktopStep] = useState(0);
@@ -112,6 +112,22 @@ const Education: React.FC = () => {
   const [contentWidth, setContentWidth] = useState(0);
   const measureRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
+  const [canGoLeft, setCanGoLeft] = useState(false);
+  const [canGoRight, setCanGoRight] = useState(false);
+
+  useEffect(() => {
+    const minOffset = Math.min(0, viewportWidth - contentWidth);
+    shiftAnimationRef.current?.stop();
+    baseX.set(Math.max(minOffset, Math.min(0, baseX.get())));
+
+    const updateNavigation = (offset: number) => {
+      setCanGoLeft(offset < -1);
+      setCanGoRight(offset > minOffset + 1);
+    };
+
+    updateNavigation(baseX.get());
+    return baseX.on('change', updateNavigation);
+  }, [baseX, contentWidth, viewportWidth]);
 
   useEffect(() => {
     const syncViewport = () => setIsMobile(window.innerWidth <= 768);
@@ -242,7 +258,16 @@ const Education: React.FC = () => {
       {/* Floating Canvas */}
       <div ref={viewportRef} style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 15 }}>
-          <div
+          {canGoLeft && <div
+            role="button"
+            tabIndex={0}
+            aria-label={language === 'es' ? 'Estudios anteriores' : 'Previous education'}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                shiftCards('left');
+              }
+            }}
             onClick={(event) => {
               event.preventDefault();
               shiftCards('left');
@@ -306,9 +331,18 @@ const Education: React.FC = () => {
             >
               <ChevronLeft size={isMobile ? 28 : 32} />
             </div>
-          </div>
+          </div>}
 
-          <div
+          {canGoRight && <div
+            role="button"
+            tabIndex={0}
+            aria-label={language === 'es' ? 'Estudios siguientes' : 'Next education'}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                shiftCards('right');
+              }
+            }}
             onClick={(event) => {
               event.preventDefault();
               shiftCards('right');
@@ -373,7 +407,7 @@ const Education: React.FC = () => {
             >
               <ChevronRight size={isMobile ? 28 : 32} />
             </div>
-          </div>
+          </div>}
         </div>
 
         <div style={{ display: 'flex', width: 'max-content', padding: isMobile ? '2.4rem 0 3.1rem' : '6rem 0' }}>

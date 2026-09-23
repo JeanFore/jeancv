@@ -217,7 +217,8 @@ const Contact: React.FC = () => {
                 <MapPin size={14} />
                 {language === 'es' ? 'Base de operaciones' : 'Primary location'}
               </span>
-              <h3 className="contact-location-title">{contact.address}</h3>
+              <h3 className="contact-location-title">Mosquera, Colombia</h3>
+              <p>{contact.address}</p>
             </div>
           </motion.article>
 
