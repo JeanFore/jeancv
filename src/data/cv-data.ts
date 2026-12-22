@@ -1,4 +1,4 @@
-import { nubankPresentation } from './nubank-presentation';
+import { jobPresentation } from './job-presentation';
 
 /**
  * Consolidated professional information for Jean Forero
@@ -53,8 +53,8 @@ export const cvData: Record<string, CVContent> = {
       title: "Software Technical Lead",
       subtitle: "Administrative & Architectural Construction Engineer / Full Stack Developer",
       location: "Bogotá / Colombia",
-      about: nubankPresentation.en.about,
-      extraNarrative: nubankPresentation.en.letter,
+      about: jobPresentation.en.about,
+      extraNarrative: jobPresentation.en.letter,
       image: `${import.meta.env.BASE_URL}fotoperfil.jfif`,
     },
     experience: [
@@ -242,8 +242,8 @@ export const cvData: Record<string, CVContent> = {
       title: "Líder Técnico de Software",
       subtitle: "Administrador y Constructor Arquitectónico / Desarrollador Full Stack",
       location: "México / Colombia",
-      about: nubankPresentation.es.about,
-      extraNarrative: nubankPresentation.es.letter,
+      about: jobPresentation.es.about,
+      extraNarrative: jobPresentation.es.letter,
       image: `${import.meta.env.BASE_URL}fotoperfil.jfif`,
     },
     experience: [

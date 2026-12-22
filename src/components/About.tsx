@@ -5,7 +5,7 @@ import { A11y, Pagination } from 'swiper/modules';
 import { useLanguage } from './LanguageContext';
 import { Code2, Briefcase, MapPin, Target } from 'lucide-react';
 
-import { nubankPresentation } from '../data/nubank-presentation';
+import { jobPresentation } from '../data/job-presentation';
 
 const About: React.FC = () => {
   const { data, t, language } = useLanguage();
@@ -233,14 +233,14 @@ const About: React.FC = () => {
               className="bento-span-full about-focus-card"
               style={{
                 padding: '3rem',
-                borderLeft: '4px solid #a855f7',
+                borderLeft: '4px solid #14b8a6',
               }}
             >
-              <div className="nubank-presentation-header">
-                <img className="nubank-presentation-logo" src={nubankPresentation.logo} alt="Nubank" />
+              <div className="job-presentation-header">
+                <span className="job-presentation-company">{jobPresentation.company}</span>
                 <div>
-                  <span className="nubank-presentation-role">{nubankPresentation.role} · Bogotá</span>
-                  <h3>{nubankPresentation[language].heading}</h3>
+                  <span className="job-presentation-role">{jobPresentation.role} · {jobPresentation[language].location}</span>
+                  <h3>{jobPresentation[language].heading}</h3>
                 </div>
               </div>
               <p
@@ -349,16 +349,15 @@ const About: React.FC = () => {
           {extraNarrativeChunks.map((chunk, index) => (
             <SwiperSlide key={`extra-${index}`} className="about-mobile-slide">
               <article className="glass about-mobile-card about-mobile-card--extra">
-                <div className="about-mobile-watermark about-mobile-watermark--company">
-                  <img src={nubankPresentation.logo} alt="" aria-hidden="true" />
+                <div className="about-mobile-watermark about-mobile-watermark--company" aria-hidden="true">
+                  <span>{jobPresentation.company}</span>
                 </div>
                 <span className="about-mobile-chip about-mobile-chip--extra">
-                  {nubankPresentation.role}
+                  {jobPresentation.role}
                   {extraNarrativeChunks.length > 1 ? ` ${index + 1}/${extraNarrativeChunks.length}` : ''}
                 </span>
                 <h3 className="about-mobile-title about-mobile-title--accent">
-                  {nubankPresentation[language].heading}
-                  <img className="about-mobile-company-logo" src={nubankPresentation.logo} alt="Nubank" />
+                  {jobPresentation[language].heading}
                 </h3>
                 <p className="about-mobile-copy about-mobile-copy--prewrap">{chunk}</p>
               </article>

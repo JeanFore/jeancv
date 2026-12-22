@@ -8,7 +8,7 @@ from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'output' / 'Jean_Forero_CV_Nubank_EN.docx'
-PORTFOLIO = sys.argv[1] if len(sys.argv) > 1 else ''
+CV_URL = sys.argv[1] if len(sys.argv) > 1 else 'https://jeanforero.wasd-game.com'
 doc = Document()
 sec = doc.sections[0]
 sec.page_width, sec.page_height = Inches(8.27), Inches(11.69)
@@ -75,8 +75,7 @@ x = p(); link(x, 'jebrfoal@gmail.com', 'mailto:jebrfoal@gmail.com')
 x.add_run(' | +57 313 255 6327 | +57 310 300 3481')
 x = p(); link(x, 'linkedin.com/in/jeanforero', 'https://www.linkedin.com/in/jeanforero/')
 x.add_run(' | '); link(x, 'github.com/JeanFore', 'https://github.com/JeanFore')
-if PORTFOLIO:
-    x = p('Portfolio: '); link(x, PORTFOLIO, PORTFOLIO)
+x = p('Online CV: '); link(x, CV_URL, CV_URL)
 
 heading('Professional summary')
 p('Technical Lead at Aspis Consulting, working with Credibanco on applications and services for loan origination and authorization processes. Hands-on experience with Java, APIs, database design, query optimization and AWS delivery pipelines. I combine software development with project coordination and financial management, connecting implementation decisions with business requirements. I am interested in contributing this experience to Nubank’s backend engineering team and learning Clojure.')
@@ -136,10 +135,9 @@ for degree, institution, dates in [
 heading('Continuing development')
 p('Independent study in Terraform, clean architecture, unit testing and TDD, and cloud deployments.')
 
-heading('Explore my professional portfolio')
-p('My bilingual website presents my software and financial background, technical skills, career history and education, with a presentation tailored to Nubank. It provides additional context on my work with Credibanco and my interest in building financial services.')
-if PORTFOLIO:
-    x = p(); link(x, PORTFOLIO, PORTFOLIO)
+heading('View my online CV')
+p('My interactive CV is available in English and Spanish, with my professional experience, technical skills, education and a presentation tailored to Nubank, including my work with Credibanco.')
+x = p(); link(x, CV_URL, CV_URL)
 
 doc.core_properties.author = 'Jean Breiner Forero'
 doc.core_properties.title = 'Jean Breiner Forero CV for Nubank'
